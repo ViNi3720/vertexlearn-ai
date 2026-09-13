@@ -1,4 +1,4 @@
-
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -15,12 +15,17 @@ export default function Home() {
           all powered by AI, built for the way you actually learn.
         </p>
         <div className="flex gap-4">
-          <button className="bg-orange-500 hover:bg-orange-600 transition px-6 py-3 rounded-lg font-semibold">
-            Get Started
-          </button>
-          <button className="border border-white/40 hover:bg-white/10 transition px-6 py-3 rounded-lg font-semibold">
-            Explore Courses
-          </button>
+          <Link href="/signup">
+            <button className="bg-orange-500 hover:bg-orange-600 transition px-6 py-3 rounded-lg font-semibold">
+              Get Started
+            </button>
+          </Link>
+
+          <Link href="/courses">
+            <button className="border border-white/40 hover:bg-white/10 transition px-6 py-3 rounded-lg font-semibold">
+              Explore Courses
+            </button>
+          </Link>
         </div>
       </div>
     </main>

@@ -29,7 +29,7 @@ export default function TutorPage() {
   return (
     <div className="min-h-screen bg-gray-100 p-10 flex flex-col">
       <h1 className="text-2xl font-bold mb-4"> Welcome in AI-Tutor Page</h1>
-      <div className="flex-1 bg-white rounded-lg p-6 mb-4 overflow-y-auto">
+      <div className="h-[60vh] bg-white rounded-lg p-6 mb-4 overflow-y-auto">
         {chatHistory.map((chat, index) => (
           <div
             key={index}

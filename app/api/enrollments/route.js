@@ -12,7 +12,10 @@ export async function POST(request) {
     const token = cookieStore.get("token");
 
     if (!token) {
-      return NextResponse({ message: "Please Login First" }, { status: 401 });
+      return NextResponse.json(
+        { message: "Please Login First" },
+        { status: 401 },
+      );
     }
 
     const user = jwt.verify(token.value, process.env.JWT_SECRET);

@@ -14,6 +14,7 @@ export default function Navbar() {
     async function fetchUser() {
       const res = await fetch("/api/me");
       const data = await res.json();
+      console.log("NAVBAR DATA:", data);
       setUser(data.user);
     }
     fetchUser();
@@ -33,10 +34,14 @@ export default function Navbar() {
 
       <div className="flex gap-8  font-semibold">
         <Link href="/">Home</Link>
-        <Link href="/course">Course</Link>
-        <Link href="/mentor">Mentor</Link>
+        <Link href="/courses">Courses</Link>
+        <Link href="/tutor">AI Tutor</Link>
         <Link href="/about">About Us</Link>
         <Link href="/contact">Contact Us</Link>
+        {user?.role === "instructor" && (
+          <Link href="/create-course">Create Course</Link>
+        )}
+        {user && <Link href="/dashboard">Dashboard</Link>}
       </div>
       <div>
         {user ? (
